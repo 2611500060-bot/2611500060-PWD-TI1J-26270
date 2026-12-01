@@ -548,31 +548,7 @@ $dataProfil = [
                 </article>
             <?php endif; ?>
         </section>
-        <section id="daftar-kontak">
-    <h2><Data></Data> Kontak dari Database (P11)</h2>
-    <?php if (!empty($dataKontak)): ?>
-        <table border="1" cellpadding="8" cellspacing="0">
-            <tr>
-                <th>ID</th>
-                <th>Nama</th>
-                <th>Email</th>
-                <th>Topik</th>
-                <th>Pesan</th>
-            </tr>
-            <?php foreach ($dataKontak as $kontak): ?>
-            <tr>
-                <td><?= bersihkan($kontak['id']) ?></td>
-                <td><?= bersihkan($kontak['nama']) ?></td>
-                <td><?= bersihkan($kontak['email']) ?></td>
-                <td><?= bersihkan($kontak['topik'] ?? $kontak['jenis_pesan'] ?? '') ?></td>
-                <td><?= bersihkan($kontak['pesan']) ?></td>
-            </tr>
-            <?php endforeach; ?>
-        </table>
-    <?php else: ?>
-        <p>Belum ada data kontak.</p>
-    <?php endif; ?>
-</section>
+     
     </main>
 
     <footer>
