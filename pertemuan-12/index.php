@@ -136,10 +136,8 @@ if (!in_array($prodi, ["SI", "TI"], true)) {
 if ($pesan === "" || strlen($pesan) > 300) {
     $errors[] = "Pesan harus diisi dan maksimal 300 karakter.";
 }
-    $pesanKesalahan = implode("<br>", $errors);
-
-    $_SESSION['pesanKesalahan'] = $pesanKesalahan;
-    $_SESSION['formData'] = $dataFormulir;
+   $_SESSION["form_errors"] = $errors;
+$_SESSION["old_input"] = $dataFormulir;
     // P12 - C.4: Simpan ke database pakai Prepared Statement
 if (empty($pesanKesalahan)) {
     $minatString = implode(", ", (array) $minatValid);
@@ -152,7 +150,7 @@ $stmt = mysqli_prepare($koneksi, $sqlInsert);
 if ($stmt) {
   mysqli_stmt_bind_param($stmt, "ssisssss", $nama, $email, $semesterInt, $tanggal, $jenisPesan, $minatString, $prodi, $pesan);
   if (mysqli_stmt_execute($stmt)) {
-    $_SESSION['pesanSukses'] = "Data berhasil disimpan!";
+    $_SESSION["status_validasi"] = "Data berhasil disimpan ke database.";
   } else {
     $_SESSION["form_errors"] = ["Gagal menyimpan data."];
   }
@@ -162,7 +160,7 @@ if ($stmt) {
 }
 
     // PRG: mengarahkan kembali ke halaman sebelum menghasilkan keluaran HTML.
-    header('Location: index.php');
+    header("Location: index.php#contact");
     exit;
 }
 }
