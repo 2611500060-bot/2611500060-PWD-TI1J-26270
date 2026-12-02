@@ -136,10 +136,15 @@ if (!in_array($prodi, ["SI", "TI"], true)) {
 if ($pesan === "" || strlen($pesan) > 300) {
     $errors[] = "Pesan harus diisi dan maksimal 300 karakter.";
 }
-   $_SESSION["form_errors"] = $errors;
-$_SESSION["old_input"] = $dataFormulir;
-    // P12 - C.4: Simpan ke database pakai Prepared Statement
-if (empty($pesanKesalahan)) {
+ if (!empty($errors)) {
+    $_SESSION["form_errors"] = $errors;
+    $_SESSION["old_input"] = $dataFormulir;
+    header("Location: index.php#contact");
+    exit;
+}
+
+// P12 - C.4: Simpan ke database pakai Prepared Statement
+if (empty($errors)) {
     $minatString = implode(", ", (array) $minatValid);
     $semesterInt = (int) $semesterForm;
     
