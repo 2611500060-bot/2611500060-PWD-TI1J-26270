@@ -5,3 +5,4 @@
 4. "menambahkan pemeriksaan metode POST pada P12"
 5. "mengambil dan menormalisasi data formulir P12"
 6. "menerapkan validasi sisi peladen pada formulir P12"
+7. "mengolah dan memvalidasi pilihan checkbox P12"

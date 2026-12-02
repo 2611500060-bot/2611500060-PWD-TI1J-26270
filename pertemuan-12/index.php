@@ -63,14 +63,18 @@ $pesan = is_string($_POST["pesan"] ?? null)
 ? trim($_POST["pesan"])
 : "";
     
+// Mengambil data checkbox.
+$minatInput = $_POST["minat"] ?? [];
+$minatValid = [];
 
-    // Checkbox dapat mengirimkan lebih dari satu nilai.
-    $minat = $_POST['minat'] ?? [];
-
-    if (!is_array($minat)) {
-        $minat = [];
+if (is_array($minatInput)) {
+    foreach ($minatInput as $pilihan) {
+        if (is_string($pilihan) && in_array($pilihan, ["HTML", "CSS"], true)) {
+            $minatValid[] = $pilihan;
+        }
     }
-
+}
+   
     $dataFormulir = [
         'nama' => $nama,
         'email' => $email,
@@ -78,7 +82,7 @@ $pesan = is_string($_POST["pesan"] ?? null)
         'tanggal' => $tanggal,
         'jenis_pesan' => $jenisPesan,
         'prodi' => $prodi,
-        'minat' => $minat,
+        'minat' => $minatValid,
         'pesan' => $pesan
     ];
 
@@ -132,7 +136,7 @@ if (!in_array($prodi, ["SI", "TI"], true)) {
 if ($pesan === "" || strlen($pesan) > 300) {
     $errors[] = "Pesan harus diisi dan maksimal 300 karakter.";
 }
-    $pesanKesalahan = validasiFormulir($dataFormulir);
+    $pesanKesalahan = implode("<br>", $errors);
 
     $_SESSION['pesanKesalahan'] = $pesanKesalahan;
     $_SESSION['formData'] = $dataFormulir;
