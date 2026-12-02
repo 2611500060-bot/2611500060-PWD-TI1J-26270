@@ -144,7 +144,7 @@ if ($pesan === "" || strlen($pesan) > 300) {
 if (empty($pesanKesalahan)) {
     $minatString = implode(", ", (array) $minatValid);
     $semesterInt = (int) $semesterForm;
-
+    
     $sqlInsert = "INSERT INTO tbl_kontak_2611500060
   (nama, email, semester, tanggal, jenis_pesan, minat, prodi, pesan)
   VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
@@ -165,6 +165,9 @@ if ($stmt) {
     header('Location: index.php');
     exit;
 }
+}
+?>
+<?php
 
 // Mengambil kembali data formulir dari session.
 $formData = $_SESSION['formData'] ?? [];

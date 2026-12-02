@@ -8,3 +8,4 @@
 7. "mengolah dan memvalidasi pilihan checkbox P12"
 8. "menguji validasi dan normalisasi data formulir P12"
 9. "menentukan kueri INSERT data kontak P12"
+10. "mengikat parameter kueri INSERT menggunakan MySQLi"
