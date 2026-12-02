@@ -11,3 +11,4 @@
 10. "mengikat parameter kueri INSERT menggunakan MySQLi"
 11. mysqli_stmt_execute() berhasil, data tersimpan (ID 8) dan muncul pesan "Data berhasil disimpan!"
 12. mysqli_stmt_close($stmt) sudah ada di dalam if ($stmt) setelah pemeriksaan eksekusi.
+13. Pengujian berhasil, data valid tersimpan sebagai ID 8 (Defi Evraliyani) dan pesan "Data berhasil disimpan!" muncul. Penanganan gagal sudah diperiksa pada else mysqli_stmt_execute() tanpa mengubah tabel.
