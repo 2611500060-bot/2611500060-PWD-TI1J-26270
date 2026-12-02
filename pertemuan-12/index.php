@@ -142,7 +142,7 @@ if ($pesan === "" || strlen($pesan) > 300) {
     $_SESSION['formData'] = $dataFormulir;
     // P12 - C.4: Simpan ke database pakai Prepared Statement
 if (empty($pesanKesalahan)) {
-    $minatString = implode(", ", (array) $minat);
+    $minatString = implode(", ", (array) $minatValid);
     $semesterInt = (int) $semesterForm;
 
     $sql = "INSERT INTO tbl_kontak_2611500060 (nama, email, semester, tanggal, jenis_pesan, minat, prodi, pesan) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";

@@ -6,3 +6,4 @@
 5. "mengambil dan menormalisasi data formulir P12"
 6. "menerapkan validasi sisi peladen pada formulir P12"
 7. "mengolah dan memvalidasi pilihan checkbox P12"
+8. "menguji validasi dan normalisasi data formulir P12"
