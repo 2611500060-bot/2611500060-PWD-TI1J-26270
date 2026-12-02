@@ -145,13 +145,20 @@ if (empty($pesanKesalahan)) {
     $minatString = implode(", ", (array) $minatValid);
     $semesterInt = (int) $semesterForm;
 
-    $sql = "INSERT INTO tbl_kontak_2611500060 (nama, email, semester, tanggal, jenis_pesan, minat, prodi, pesan) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
-    $stmt = mysqli_prepare($koneksi, $sql);
-    mysqli_stmt_bind_param($stmt, "ssisssss", $nama, $email, $semesterInt, $tanggal, $jenisPesan, $minatString, $prodi, $pesan);
-    mysqli_stmt_execute($stmt);
-    mysqli_stmt_close($stmt);
-
+    $sqlInsert = "INSERT INTO tbl_kontak_2611500060
+  (nama, email, semester, tanggal, jenis_pesan, minat, prodi, pesan)
+  VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+$stmt = mysqli_prepare($koneksi, $sqlInsert);
+if ($stmt) {
+  mysqli_stmt_bind_param($stmt, "ssisssss", $nama, $email, $semesterInt, $tanggal, $jenisPesan, $minatString, $prodi, $pesan);
+  if (mysqli_stmt_execute($stmt)) {
     $_SESSION['pesanSukses'] = "Data berhasil disimpan!";
+  } else {
+    $_SESSION["form_errors"] = ["Gagal menyimpan data."];
+  }
+  mysqli_stmt_close($stmt);
+} else {
+  $_SESSION["form_errors"] = ["Kueri penyimpanan data gagal disiapkan."];
 }
 
     // PRG: mengarahkan kembali ke halaman sebelum menghasilkan keluaran HTML.
