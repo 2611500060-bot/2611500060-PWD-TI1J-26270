@@ -9,3 +9,4 @@
 8. "menguji validasi dan normalisasi data formulir P12"
 9. "menentukan kueri INSERT data kontak P12"
 10. "mengikat parameter kueri INSERT menggunakan MySQLi"
+11. mysqli_stmt_execute() berhasil, data tersimpan (ID 8) dan muncul pesan "Data berhasil disimpan!"
