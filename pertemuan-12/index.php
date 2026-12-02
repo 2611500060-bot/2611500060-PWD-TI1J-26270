@@ -70,6 +70,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     $_SESSION['pesanKesalahan'] = $pesanKesalahan;
     $_SESSION['formData'] = $dataFormulir;
+    // P12 - C.4: Simpan ke database pakai Prepared Statement
+if (empty($pesanKesalahan)) {
+    $minatString = implode(", ", (array) $minat);
+    $semesterInt = (int) $semesterForm;
+
+    $sql = "INSERT INTO tbl_kontak_2611500060 (nama, email, semester, tanggal, jenis_pesan, minat, prodi, pesan) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+    $stmt = mysqli_prepare($koneksi, $sql);
+    mysqli_stmt_bind_param($stmt, "ssisssss", $nama, $email, $semesterInt, $tanggal, $jenisPesan, $minatString, $prodi, $pesan);
+    mysqli_stmt_execute($stmt);
+    mysqli_stmt_close($stmt);
+
+    $_SESSION['pesanSukses'] = "Data berhasil disimpan!";
+}
 
     // PRG: mengarahkan kembali ke halaman sebelum menghasilkan keluaran HTML.
     header('Location: index.php');
