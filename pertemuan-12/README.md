@@ -4,3 +4,4 @@
 3. "memeriksa kesiapan basis data dan tabel kontak P12"
 4. "menambahkan pemeriksaan metode POST pada P12"
 5. "mengambil dan menormalisasi data formulir P12"
+6. "menerapkan validasi sisi peladen pada formulir P12"
