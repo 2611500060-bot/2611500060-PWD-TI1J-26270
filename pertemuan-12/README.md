@@ -10,3 +10,4 @@
 9. "menentukan kueri INSERT data kontak P12"
 10. "mengikat parameter kueri INSERT menggunakan MySQLi"
 11. mysqli_stmt_execute() berhasil, data tersimpan (ID 8) dan muncul pesan "Data berhasil disimpan!"
+12. mysqli_stmt_close($stmt) sudah ada di dalam if ($stmt) setelah pemeriksaan eksekusi.
