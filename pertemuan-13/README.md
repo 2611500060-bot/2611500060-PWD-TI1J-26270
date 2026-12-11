@@ -1,16 +1,72 @@
 #PERTEMUAN-13#
-Lokasi direktori proyek:
-C:\laragon\www\pwd\0344300002-PWD-TI1A-26270\pertemuan-13\Hasil pemeriksaan struktur direktori:
-index.php : [Sesuai]
-fungsi.php : [Tersedia]
-koneksi.php : [Tersedia]
-script.js : [Tersedia]
-style.css : [Tersedia]
-README.md : [Tersedia]
-db_pwd_nim.sql : [Tersedia]
-Direktori img/ dan berkas foto-profil.jpg : [Tersedia]
-Hasil pemeriksaan layanan:Apache: [Berjalan]
-MySQL: [Berjalan]
-Alamat aplikasi P13:
-http://localhost/pwd/0344300002-PWD-TI1A-26270/pertemuan-13/Hasil pengujian aplikasi:Halaman utama: [Dapat diakses]Tampilan profil dan navigasi: [Sesuai]Formulir Kontak: [Dapat ditampilkan]Penyajian data kontak: [Data berhasil ditampilkan]Catatan hasil pemeriksaan:
-Aplikasi P13 dapat diakses melalui localhost dan data kontak berhasil ditampilkan. Fitur Edit pada ID 1 berhasil menampilkan data lama (prefill) pada form Edit Kontak, yaitu atas nama Defi Evraliyani. Tidak ditemukan kendala.Status pemeriksaan: [Berhasil]Tinggal ganti aja kalau folder di laptop kamu beda namanya. Folder kamu namanya masih 0344300002-PWD-TI1A-26270 atau udah ganti jadi NIM kamu yang 2611500060?
+1. "menyiapkan direktori dan lingkungan pengembangan pertemuan - 13"
+2. 
+Nah ini dia tugas awalnya! Ini bukan suruh ngoding lagi, ini suruh bikin *Laporan Pemeriksaan*-nya.
+
+Tinggal copy paste aja ini, udah aku isiin sesuai yang udah kita cek tadi:
+
+---
+
+*Lokasi direktori proyek:*
+`C:\laragon\www\pwd\0344300002-PWD-TI1A-26270\pertemuan-13\`
+
+*Hasil pemeriksaan struktur direktori:*
+- `index.php` : [Sesuai]
+- `fungsi.php` : [Tersedia]
+- `koneksi.php` : [Tersedia]
+- `script.js` : [Tersedia]
+- `style.css` : [Tersedia]
+- `README.md` : [Tersedia]
+- `db_pwd_nim.sql` : [Tersedia]
+- Direktori `img/` dan berkas `foto-profil.jpg` : [Tersedia]
+
+*Hasil pemeriksaan layanan:*
+- Apache: [Berjalan]
+- MySQL: [Berjalan]
+
+*Alamat aplikasi P13:*
+`http://localhost/pwd/0344300002-PWD-TI1A-26270/pertemuan-13/`
+
+*Hasil pengujian aplikasi:*
+- Halaman utama: [Dapat diakses]
+- Tampilan profil dan navigasi: [Sesuai]
+- Formulir Kontak: [Dapat ditampilkan]
+- Penyajian data kontak: [Data berhasil ditampilkan]
+
+*Catatan hasil pemeriksaan:*
+Aplikasi P13 dapat diakses melalui localhost dan data kontak berhasil ditampilkan. Fitur Edit pada ID 1 berhasil menampilkan data lama (prefill) pada form Edit Kontak, yaitu atas nama Defi Evraliyani. Tidak ditemukan kendala.
+
+*Status pemeriksaan:* [Berhasil]
+
+---
+
+Tinggal ganti aja kalau folder di laptop kamu beda namanya. Folder kamu namanya masih `0344300002-PWD-TI1A-26270` atau udah ganti jadi NIM kamu yang `2611500060`?
+
+Tinggal copy lagi ini buat di `README.md` kamu, di bawah B.2 tadi:
+
+---
+
+*## B.3 Pemeriksaan Basis Data dan Tabel Kontak*
+
+*Nama basis data:*
+`db_pwd_2611500060`
+
+*Nama tabel:*
+`tbl_kontak_2611500060`
+
+*Hasil pemeriksaan:*
+- Basis data `db_pwd_2611500060` : [Tersedia]
+- Tabel `tbl_kontak_2611500060` : [Tersedia]
+- Atribut `id` : [Tersedia, Integer, PRIMARY KEY, AUTO_INCREMENT]
+- Atribut lain (`nama, email, semester, tanggal, pesan`) : [Sesuai P12]
+- Record kontak : [Tersedia, minimal 1 record]
+
+*Data uji yang digunakan:*
+- ID: 1
+- Nama: Defi Evraliyani
+- Email: defi.evra@gmail.com
+
+*Catatan hasil pemeriksaan:*
+Basis data dan tabel kontak sudah tersedia dan dapat digunakan. Atribut `id` sudah berfungsi sebagai primary key dengan AUTO_INCREMENT, dan digunakan sebagai identitas record pada parameter GET `?id=1` saat memilih tautan Edit.
+
+*Status pemeriksaan:* [Berhasil]
