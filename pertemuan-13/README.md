@@ -5,6 +5,7 @@
 4. "menambahkan penerimaan dan validasi id melalui get"
 5. "mengambil satu record menggunakan mysqli prepared statement P13"
 6. "menentukan sumber nilai formulir G1 P13"
+7. "menyiapkan data minat untuk prefill checkbox P13"
 Lokasi direktori proyek:
 `C:\laragon\www\pwd\0344300002-PWD-TI1A-26270\pertemuan-13\`
 
@@ -124,5 +125,32 @@ Hasil pemeriksaan kode:
 
 Catatan hasil pemeriksaan:
 Variabel `$minatForm` dideklarasikan setelah `$nilaiForm`. Jika record ditemukan, nilai diambil dari `$dataEdit["minat"]` yang diubah dari string menjadi larik. Jika record tidak ditemukan, nilai diambil dari `$oldInput["minat"]` atau larik kosong.
+
+
+Elemen formulir yang diperbarui:
+
+| Elemen | Sumber nilai | Pengamanan keluaran |
+| --- | --- | --- |
+| Nama | `$nilaiForm["nama"]` | `bersihkan()` |
+| Email | `$nilaiForm["email"]` | `bersihkan()` |
+| Semester | `$nilaiForm["semester"]` | `bersihkan()` |
+| Tanggal | `$nilaiForm["tanggal"]` | `bersihkan()` |
+| Pesan | `$nilaiForm["pesan"]` | `bersihkan()` |
+
+Hasil pemeriksaan kode:
+
+- Input nama: Sesuai
+- Input email: Sesuai
+- Input semester: Sesuai
+- Input tanggal: Sesuai
+- Textarea pesan: Sesuai
+
+Catatan hasil pemeriksaan:
+Kelima elemen sudah menggunakan `$nilaiForm` dengan fallback `?? ""` dan dibungkus `bersihkan()` sebelum ditampilkan ke HTML. Formulir edit menampilkan data record, formulir tambah menampilkan old input.
+
+Status pemeriksaan:Sesuai
+
+Catatan kendala:
+Tidak ada.
 
 

@@ -248,19 +248,19 @@ $dataProfil = ['Nama' => $namaMahasiswa, 'NIM' => $nim, 'Jurusan' => $namaProdi]
             <form id="contactForm" class="js-contact-form" data-validation="contact" action="index.php" method="post" novalidate>
                 <div class="form-group">
                     <label for="nama">Nama Lengkap</label>
-                    <input class="input-form" type="text" id="nama" name="nama" placeholder="Masukkan nama lengkap" minlength="3" maxlength="50" value="<?= bersihkan($nama) ?>" required>
+                    <input class="input-form" type="text" id="nama" name="nama" placeholder="Masukkan nama lengkap" minlength="3" maxlength="50" value="<?= bersihkan($nilaiForm['nama'] ?? '') ?>" required>
                 </div>
                 <div class="form-group">
                     <label for="email">Email</label>
-                    <input class="input-form" type="email" id="email" name="email" placeholder="nama@email.com" value="<?= bersihkan($email) ?>" required>
+                    <input class="input-form" type="email" id="email" name="email" placeholder="nama@email.com" value="<?= bersihkan($nilaiForm['email'] ?? '') ?>" required>
                 </div>
                 <div class="form-group">
                     <label for="semester">Semester</label>
-                    <input class="input-form" type="number" id="semester" name="semester" value="<?= bersihkan($semesterForm) ?>" min="1" max="14" required>
+                    <input class="input-form" type="number" id="semester" name="semester" value="<?= bersihkan($nilaiForm['semester'] ?? '') ?>" min="1" max="14" required>
                 </div>
                 <div class="form-group">
                     <label for="tanggal">Tanggal Kunjungan</label>
-                    <input class="input-form" type="date" id="tanggal" name="tanggal" value="<?= bersihkan($tanggal) ?>" required>
+                    <input class="input-form" type="date" id="tanggal" name="tanggal" value="<?= bersihkan($nilaiForm['tanggal'] ?? '') ?>" required>
                 </div>
                 <fieldset class="form-group">
                     <legend>Jenis Pesan</legend>
@@ -286,7 +286,7 @@ $dataProfil = ['Nama' => $namaMahasiswa, 'NIM' => $nim, 'Jurusan' => $namaProdi]
                 </div>
                 <div class="form-group">
                     <label for="pesan">Pesan</label>
-                    <textarea class="input-form" id="pesan" name="pesan" maxlength="300" placeholder="Tulis pesan Anda" required><?= bersihkan($pesan) ?></textarea>
+                    <textarea class="input-form" id="pesan" name="pesan" maxlength="300" placeholder="Tulis pesan Anda" required><?= bersihkan($nilaiForm['pesan'] ?? '') ?></textarea>
                 </div>
                 <p id="formFeedback" class="form-feedback" data-form-feedback aria-live="polite"></p>
                 <button type="submit"><?= $dataEdit ? "Simpan Perubahan" : "Kirim"; ?></button>
