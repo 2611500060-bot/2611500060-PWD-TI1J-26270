@@ -264,24 +264,24 @@ $dataProfil = ['Nama' => $namaMahasiswa, 'NIM' => $nim, 'Jurusan' => $namaProdi]
                 </div>
                 <fieldset class="form-group">
                     <legend>Jenis Pesan</legend>
-                    <input type="radio" id="pertanyaan" name="jenis_pesan" value="pertanyaan" <?= $jenisPesan === 'pertanyaan' ? 'checked' : '' ?> required>
+                    <input type="radio" id="pertanyaan" name="jenis_pesan" value="pertanyaan" <?= ($nilaiForm['jenis_pesan'] ?? '') === 'pertanyaan' ? 'checked' : '' ) ?> required>
                     <label for="pertanyaan">Pertanyaan</label>
-                    <input type="radio" id="saran" name="jenis_pesan" value="saran" <?= $jenisPesan === 'saran' ? 'checked' : '' ?>>
+                    <input type="radio" id="saran" name="jenis_pesan" value="saran" <?= ($nilaiForm['jenis_pesan'] ?? '') === 'saran' ? 'checked' : '' ?>>
                     <label for="saran">Saran</label>
                 </fieldset>
                 <fieldset class="form-group">
                     <legend>Topik yang Diminati</legend>
-                    <input type="checkbox" id="minat-html" name="minat[]" value="HTML" <?= in_array('HTML', $minat, true) ? 'checked' : '' ?>>
+                    <input type="checkbox" id="minat-html" name="minat[]" value="HTML" <?= in_array('HTML', $minatform, true) ? 'checked' : ''?>>
                     <label for="minat-html">HTML</label>
-                    <input type="checkbox" id="minat-css" name="minat[]" value="CSS" <?= in_array('CSS', $minat, true) ? 'checked' : '' ?>>
+                    <input type="checkbox" id="minat-css" name="minat[]" value="CSS" <?= in_array('CSS', $minatform, true) ? 'checked' : '' ?>>
                     <label for="minat-css">CSS</label>
                 </fieldset>
                 <div class="form-group">
                     <label for="prodi">Program Studi</label>
                     <select class="input-form" id="prodi" name="prodi" required>
                         <option value="">-- Pilih Program Studi --</option>
-                        <option value="SI" <?= $prodi === 'SI' ? 'selected' : '' ?>>Sistem Informasi</option>
-                        <option value="TI" <?= $prodi === 'TI' ? 'selected' : '' ?>>Teknik Informatika</option>
+                        <option value="SI" <?= ($nilaiForm['prodi'] ?? '') === 'SI' ? 'selected' : '' ?>>Sistem Informasi</option>
+                        <option value="TI" <?= ($nilaiForm['prodi'] ?? '') === 'TI' ? 'selected' : '' ?>>Teknik Informatika</option>
                     </select>
                 </div>
                 <div class="form-group">

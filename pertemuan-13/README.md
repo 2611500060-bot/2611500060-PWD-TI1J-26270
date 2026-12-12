@@ -6,6 +6,8 @@
 5. "mengambil satu record menggunakan mysqli prepared statement P13"
 6. "menentukan sumber nilai formulir G1 P13"
 7. "menyiapkan data minat untuk prefill checkbox P13"
+8. "menampilkan nilai awal input textarea formulir edit p13"
+9. "menampilkan nilai awal radio, checkbox, dan select formulir
 Lokasi direktori proyek:
 `C:\laragon\www\pwd\0344300002-PWD-TI1A-26270\pertemuan-13\`
 
@@ -152,5 +154,29 @@ Status pemeriksaan:Sesuai
 
 Catatan kendala:
 Tidak ada.
+
+Elemen yang diperbarui:
+
+| Elemen | Variabel baru | Keterangan |
+| --- | --- | --- |
+| Radio jenis pesan | `$nilaiForm["jenis_pesan"]` | `checked` jika sama dengan nilai record / old input |
+| Checkbox minat | `$minatForm` | `checked` jika ada di larik minat |
+| Select prodi | `$nilaiForm["prodi"]` | `selected` jika sama dengan nilai record / old input |
+
+Hasil pemeriksaan kode:
+
+- Radio jenis pesan: Sesuai
+- Checkbox minat: Sesuai
+- Select prodi: Sesuai
+
+Catatan hasil pemeriksaan:
+Radio dan select menggunakan `($nilaiForm[...] ?? "") === ...` agar prioritas `??` benar. Checkbox menggunakan `$minatForm` yang sudah diubah dari string ke larik.
+
+Status pemeriksaan:Sesuai
+
+Catatan kendala:
+Tidak ada.
+
+
 
 
