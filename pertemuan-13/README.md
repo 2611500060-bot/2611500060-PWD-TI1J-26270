@@ -4,6 +4,7 @@
 3. "menambahkan penerimaan dan validasi id melalui get"
 4. "menambahkan penerimaan dan validasi id melalui get"
 5. "mengambil satu record menggunakan mysqli prepared statement P13"
+6. "menentukan sumber nilai formulir G1 P13"
 Lokasi direktori proyek:
 `C:\laragon\www\pwd\0344300002-PWD-TI1A-26270\pertemuan-13\`
 
@@ -98,4 +99,30 @@ Status pengujian:Berhasil
 
 Catatan kendala:
 Tidak ada. Aplikasi berhasil mengambil record berdasarkan ID dan menampilkan pesan yang sesuai ketika record tidak ditemukan.
+
+Status pemeriksaan:Sesuai
+
+Catatan kendala:
+Tidak ada. Sumber nilai formulir sudah dibedakan antara data record hasil SELECT untuk mode edit dan old input untuk mode tambah.
+
+## G.2 Konversi Nilai Minat dari String Database ke Larik
+
+Variabel yang digunakan:
+
+| Variabel | Fungsi |
+| --- | --- |
+| `$minatForm` | Larik nilai minat yang dipilih untuk prefill checkbox |
+| `explode(",", $dataEdit["minat"])` | Memecah string minat database menjadi larik |
+| `array_map("trim", ...)` | Menghapus spasi di sekitar setiap nilai minat |
+
+Hasil pemeriksaan kode:
+
+- Kode deklarasi `$minatForm`: Tetap tersedia
+- Penggunaan `explode(",", ...)`: Sesuai
+- Penggunaan `array_map("trim", ...)`: Sesuai
+- Penentuan `$minatForm` berdasarkan `$recordDitemukan`: Sesuai
+
+Catatan hasil pemeriksaan:
+Variabel `$minatForm` dideklarasikan setelah `$nilaiForm`. Jika record ditemukan, nilai diambil dari `$dataEdit["minat"]` yang diubah dari string menjadi larik. Jika record tidak ditemukan, nilai diambil dari `$oldInput["minat"]` atau larik kosong.
+
 

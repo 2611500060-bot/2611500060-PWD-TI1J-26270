@@ -83,6 +83,11 @@ $recordDitemukan = ($dataEdit !== null);
 // Menentukan sumber nilai awal formulir.
 $nilaiForm = $recordDitemukan ? $dataEdit : $oldInput;
 
+// G.2: Mengubah data minat dari database menjadi larik untuk prefill checkbox
+$minatForm = $recordDitemukan
+    ? array_map("trim", explode(",", $dataEdit["minat"]))
+    : ($oldInput["minat"] ?? []);
+
 // ===== PERBAIKAN: Blok POST harus dibungkus, biar nggak jalan pas GET =====
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $nama = $_POST["nama"] ?? '';
