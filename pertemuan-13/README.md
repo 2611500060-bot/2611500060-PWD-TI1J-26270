@@ -1,6 +1,7 @@
 #PERTEMUAN-13#
 1. "menyiapkan direktori dan lingkungan pengembangan pertemuan - 13"
-2. 
+2. "menambahkan tautan edit pada data kontak P13"
+3. "menambahkan penerimaan dan validasi id melalui get"
 Nah ini dia tugas awalnya! Ini bukan suruh ngoding lagi, ini suruh bikin *Laporan Pemeriksaan*-nya.
 
 Tinggal copy paste aja ini, udah aku isiin sesuai yang udah kita cek tadi:

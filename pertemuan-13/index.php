@@ -24,26 +24,38 @@ $prodi = '';
 $pesan = '';
 $minat = [];
 
-// P13 - Kalau ada ?id= di URL, ambil data lama untuk Edit
+// P13: Menerima dan memvalidasi ID record melalui GET.
+$pesanEdit = "";
 $dataEdit = null;
-if (isset($_GET['id']) && is_numeric($_GET['id'])) {
-    $idEdit = $_GET['id'];
-    $sqlEdit = "SELECT * FROM tbl_kontak_2611500060 WHERE id = ?";
-    $stmtEdit = mysqli_prepare($koneksi, $sqlEdit);
-    mysqli_stmt_bind_param($stmtEdit, "i", $idEdit);
-    mysqli_stmt_execute($stmtEdit);
-    $hasilEdit = mysqli_stmt_get_result($stmtEdit);
-    $dataEdit = mysqli_fetch_assoc($hasilEdit);
 
-    if ($dataEdit) {
-        $nama = $dataEdit['nama'];
-        $email = $dataEdit['email'];
-        $semesterForm = $dataEdit['semester'];
-        $tanggal = $dataEdit['tanggal'];
-        $jenisPesan = $dataEdit['jenis_pesan'];
-        $prodi = $dataEdit['prodi'];
-        $minat = explode(", ", $dataEdit['minat']);
-        $pesan = $dataEdit['pesan'];
+if (isset($_GET["id"])) {
+    // Memastikan parameter ID berupa teks.
+    $idInput = is_string($_GET["id"]) ? trim($_GET["id"]) : "";
+
+    // E.2 + E.4: Validasi ID harus angka dan lebih dari 0
+    if ($idInput === "" || !ctype_digit($idInput) || (int)$idInput <= 0) {
+        $pesanEdit = "ID data tidak valid.";
+    } else {
+        $idEdit = (int)$idInput;
+        $sqlEdit = "SELECT * FROM tbl_kontak_2611500060 WHERE id = ?";
+        $stmtEdit = mysqli_prepare($koneksi, $sqlEdit);
+        mysqli_stmt_bind_param($stmtEdit, "i", $idEdit);
+        mysqli_stmt_execute($stmtEdit);
+        $hasilEdit = mysqli_stmt_get_result($stmtEdit);
+        $dataEdit = mysqli_fetch_assoc($hasilEdit);
+
+        if ($dataEdit) {
+            $nama = $dataEdit['nama'];
+            $email = $dataEdit['email'];
+            $semesterForm = $dataEdit['semester'];
+            $tanggal = $dataEdit['tanggal'];
+            $jenisPesan = $dataEdit['jenis_pesan'];
+            $prodi = $dataEdit['prodi'];
+            $minat = explode(", ", $dataEdit['minat']);
+            $pesan = $dataEdit['pesan'];
+        } else {
+            $pesanEdit = "ID data tidak valid.";
+        }
     }
 }
 
@@ -264,8 +276,12 @@ $dataProfil = ['Nama' => $namaMahasiswa, 'NIM' => $nim, 'Jurusan' => $namaProdi]
                 <button type="submit"><?= $dataEdit ? "Simpan Perubahan" : "Kirim"; ?></button>
                 <button type="reset">Batal</button>
             </form>
-            <p>Catatan P13: Form ini hanya menampilkan data lama (prefill). Proses UPDATE belum dibuat.</p>
-            <article id="hasilKontak" aria-label="Hasil kontak dari basis data">
+            <?php if ($pesanEdit !== ""): ?>
+             <p class="form-feedback-error" role="alert"><?= bersihkan($pesanEdit) ?></p>
+             <?php endif; ?>
+             <p>Catatan P13: Form ini hanya menampilkan data lama (prefill). Proses UPDATE belum dibuat.</p>
+             <article id="hasilKontak" aria-label="Hasil kontak dari basis data">
+                <?php if (!empty($pesanEdit)): ?>
                 <h3>Data Kontak dari Basis Data</h3>
                 <?php if (empty($dataKontak)): ?>
                     <p>Belum ada data kontak yang tersimpan.</p>
@@ -284,6 +300,7 @@ $dataProfil = ['Nama' => $namaMahasiswa, 'NIM' => $nim, 'Jurusan' => $namaProdi]
                             <p><a href="index.php?id=<?= bersihkan($data['id']); ?>#contact">Edit</a></p>
                         </section>
                     <?php endforeach; ?>
+                <?php endif; ?>
                 <?php endif; ?>
             </article>
             <?php if (!empty($nama) && !$dataEdit): ?>
