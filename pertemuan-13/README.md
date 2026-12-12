@@ -3,7 +3,7 @@
 2. "menambahkan tautan edit pada data kontak P13"
 3. "menambahkan penerimaan dan validasi id melalui get"
 4. "menambahkan penerimaan dan validasi id melalui get"
-5. 
+5. "mengambil satu record menggunakan mysqli prepared statement P13"
 Lokasi direktori proyek:
 `C:\laragon\www\pwd\0344300002-PWD-TI1A-26270\pertemuan-13\`
 

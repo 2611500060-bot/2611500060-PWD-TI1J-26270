@@ -72,6 +72,16 @@ if (isset($_GET["id"])) {
         }
     }
 }
+// G.1: Menentukan sumber nilai formulir berdasarkan mode
+$oldInput = $_SESSION["old_input"] ?? [];
+unset($_SESSION["old_input"]);
+
+// P13: Menentukan mode formulir dan status record.
+$modeEdit = isset($_GET["id"]);
+$recordDitemukan = ($dataEdit !== null);
+
+// Menentukan sumber nilai awal formulir.
+$nilaiForm = $recordDitemukan ? $dataEdit : $oldInput;
 
 // ===== PERBAIKAN: Blok POST harus dibungkus, biar nggak jalan pas GET =====
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
