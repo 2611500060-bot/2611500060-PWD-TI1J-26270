@@ -8,6 +8,7 @@
 7. "menyiapkan data minat untuk prefill checkbox P13"
 8. "menampilkan nilai awal input textarea formulir edit p13"
 9. "menampilkan nilai awal radio, checkbox, dan select formulir
+10. "menonaktifkan pengiriman formulir edit pada P13"
 Lokasi direktori proyek:
 `C:\laragon\www\pwd\0344300002-PWD-TI1A-26270\pertemuan-13\`
 
