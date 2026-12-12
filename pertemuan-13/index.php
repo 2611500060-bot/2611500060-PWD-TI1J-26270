@@ -23,13 +23,13 @@ $jenisPesan = '';
 $prodi = '';
 $pesan = '';
 $minat = [];
+$pesanEdit = "";
+$pesanKesalahan = "";
+$dataEdit = null;
+$idEdit = 0;
 
 // P13: Menerima dan memvalidasi ID record melalui GET.
-$pesanEdit = "";
-$dataEdit = null;
-
 if (isset($_GET["id"])) {
-    // Memastikan parameter ID berupa teks.
     $idInput = is_string($_GET["id"]) ? trim($_GET["id"]) : "";
 
     // E.2 + E.4: Validasi ID harus angka dan lebih dari 0
@@ -39,48 +39,51 @@ if (isset($_GET["id"])) {
         $idEdit = (int)$idInput;
         $sqlEdit = "SELECT * FROM tbl_kontak_2611500060 WHERE id = ?";
         $stmtEdit = mysqli_prepare($koneksi, $sqlEdit);
-        mysqli_stmt_bind_param($stmtEdit, "i", $idEdit);
-        mysqli_stmt_execute($stmtEdit);
-        $hasilEdit = mysqli_stmt_get_result($stmtEdit);
-        $dataEdit = mysqli_fetch_assoc($hasilEdit);
-
-        if ($dataEdit) {
-            $nama = $dataEdit['nama'];
-            $email = $dataEdit['email'];
-            $semesterForm = $dataEdit['semester'];
-            $tanggal = $dataEdit['tanggal'];
-            $jenisPesan = $dataEdit['jenis_pesan'];
-            $prodi = $dataEdit['prodi'];
-            $minat = explode(", ", $dataEdit['minat']);
-            $pesan = $dataEdit['pesan'];
+        if (!$stmtEdit) {
+            $pesanEdit = "Kueri pengambilan data gagal disiapkan.";
         } else {
-            $pesanEdit = "ID data tidak valid.";
+            mysqli_stmt_bind_param($stmtEdit, "i", $idEdit);
+            if (!mysqli_stmt_execute($stmtEdit)) {
+                $pesanEdit = "Kueri pengambilan data gagal dijalankan.";
+            } else {
+                $hasilEdit = mysqli_stmt_get_result($stmtEdit);
+                if ($hasilEdit === false) {
+                    $pesanEdit = "Hasil pengambilan data gagal dibaca.";
+                } else {
+                    $dataEdit = mysqli_fetch_assoc($hasilEdit);
+                    if ($dataEdit === null) {
+                        $pesanEdit = "Data dengan ID tersebut tidak ditemukan.";
+                    } else {
+                        $pesanEdit = "Data berhasil ditemukan.";
+                        $idEdit = $dataEdit['id'];
+                        $nama = $dataEdit['nama'];
+                        $email = $dataEdit['email'];
+                        $semesterForm = $dataEdit['semester'];
+                        $tanggal = $dataEdit['tanggal'];
+                        $jenisPesan = $dataEdit['jenis_pesan'];
+                        $prodi = $dataEdit['prodi'];
+                        $minat = explode(",", $dataEdit['minat']);
+                        $pesan = $dataEdit['pesan'];
+                    }
+                    mysqli_free_result($hasilEdit);
+                }
+            }
+            mysqli_stmt_close($stmtEdit);
         }
     }
 }
 
-$pesanKesalahan = $_SESSION['pesanKesalahan'] ?? '';
-unset($_SESSION['pesanKesalahan']);
-
-// Memproses formulir POST (punya kamu yang lama, tidak diubah)
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $nama = is_string($_POST["nama"] ?? null) ? trim($_POST["nama"]) : "";
-    $email = is_string($_POST["email"] ?? null) ? trim($_POST["email"]) : "";
-    $semesterForm = is_string($_POST["semester"] ?? null) ? trim($_POST["semester"]) : "";
-    $tanggal = is_string($_POST["tanggal"] ?? null) ? trim($_POST["tanggal"]) : "";
-    $jenisPesan = is_string($_POST["jenis_pesan"] ?? null) ? trim($_POST["jenis_pesan"]) : "";
-    $prodi = is_string($_POST["prodi"] ?? null) ? trim($_POST["prodi"]) : "";
-    $pesan = is_string($_POST["pesan"] ?? null) ? trim($_POST["pesan"]) : "";
-
-    $minatInput = $_POST["minat"] ?? [];
-    $minatValid = [];
-    if (is_array($minatInput)) {
-        foreach ($minatInput as $pilihan) {
-            if (is_string($pilihan) && in_array($pilihan, ["HTML", "CSS"], true)) {
-                $minatValid[] = $pilihan;
-            }
-        }
-    }
+// ===== PERBAIKAN: Blok POST harus dibungkus, biar nggak jalan pas GET =====
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    $nama = $_POST["nama"] ?? '';
+    $email = $_POST["email"] ?? '';
+    $semesterForm = $_POST["semester"] ?? '';
+    $tanggal = $_POST["tanggal"] ?? '';
+    $jenisPesan = $_POST["jenis_pesan"] ?? '';
+    $prodi = $_POST["prodi"] ?? '';
+    $pesan = $_POST["pesan"] ?? '';
+    $minatValid = $_POST["minat"] ?? [];
+    if (!is_array($minatValid)) $minatValid = [$minatValid];
     $minat = $minatValid;
 
     $dataFormulir = [
@@ -112,25 +115,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         exit;
     }
 
-    if (empty($errors)) {
-        $minatString = implode(", ", (array)$minatValid);
-        $semesterInt = (int)$semesterForm;
-        $sqlInsert = "INSERT INTO tbl_kontak_2611500060 (nama, email, semester, tanggal, jenis_pesan, minat, prodi, pesan) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
-        $stmt = mysqli_prepare($koneksi, $sqlInsert);
-        if ($stmt) {
-            mysqli_stmt_bind_param($stmt, "ssisssss", $nama, $email, $semesterInt, $tanggal, $jenisPesan, $minatString, $prodi, $pesan);
-            if (mysqli_stmt_execute($stmt)) {
-                $_SESSION["status_validasi"] = "Data berhasil disimpan ke database.";
-            } else {
-                $_SESSION["form_errors"] = ["Gagal menyimpan data."];
-            }
-            mysqli_stmt_close($stmt);
+    $minatString = implode(", ", (array)$minatValid);
+    $semesterInt = (int)$semesterForm;
+    $sqlInsert = "INSERT INTO tbl_kontak_2611500060 (nama, email, semester, tanggal, jenis_pesan, minat, prodi, pesan) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+    $stmt = mysqli_prepare($koneksi, $sqlInsert);
+    if ($stmt) {
+        mysqli_stmt_bind_param($stmt, "ssisssss", $nama, $email, $semesterInt, $tanggal, $jenisPesan, $minatString, $prodi, $pesan);
+        if (mysqli_stmt_execute($stmt)) {
+            $_SESSION["status_validasi"] = "Data berhasil disimpan ke database.";
         } else {
-            $_SESSION["form_errors"] = ["Kueri penyimpanan data gagal disiapkan."];
+            $_SESSION["form_errors"] = ["Gagal menyimpan data."];
         }
-        header("Location: index.php#contact");
-        exit;
+        mysqli_stmt_close($stmt);
+    } else {
+        $_SESSION["form_errors"] = ["Kueri penyimpanan data gagal disiapkan."];
     }
+    header("Location: index.php#contact");
+    exit;
 }
 
 // Data untuk hasil bawah form
@@ -281,7 +282,6 @@ $dataProfil = ['Nama' => $namaMahasiswa, 'NIM' => $nim, 'Jurusan' => $namaProdi]
              <?php endif; ?>
              <p>Catatan P13: Form ini hanya menampilkan data lama (prefill). Proses UPDATE belum dibuat.</p>
              <article id="hasilKontak" aria-label="Hasil kontak dari basis data">
-                <?php if (!empty($pesanEdit)): ?>
                 <h3>Data Kontak dari Basis Data</h3>
                 <?php if (empty($dataKontak)): ?>
                     <p>Belum ada data kontak yang tersimpan.</p>
@@ -300,7 +300,6 @@ $dataProfil = ['Nama' => $namaMahasiswa, 'NIM' => $nim, 'Jurusan' => $namaProdi]
                             <p><a href="index.php?id=<?= bersihkan($data['id']); ?>#contact">Edit</a></p>
                         </section>
                     <?php endforeach; ?>
-                <?php endif; ?>
                 <?php endif; ?>
             </article>
             <?php if (!empty($nama) && !$dataEdit): ?>

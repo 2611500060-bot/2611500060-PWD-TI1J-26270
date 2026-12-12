@@ -2,16 +2,12 @@
 1. "menyiapkan direktori dan lingkungan pengembangan pertemuan - 13"
 2. "menambahkan tautan edit pada data kontak P13"
 3. "menambahkan penerimaan dan validasi id melalui get"
-Nah ini dia tugas awalnya! Ini bukan suruh ngoding lagi, ini suruh bikin *Laporan Pemeriksaan*-nya.
-
-Tinggal copy paste aja ini, udah aku isiin sesuai yang udah kita cek tadi:
-
----
-
-*Lokasi direktori proyek:*
+4. "menambahkan penerimaan dan validasi id melalui get"
+5. 
+Lokasi direktori proyek:
 `C:\laragon\www\pwd\0344300002-PWD-TI1A-26270\pertemuan-13\`
 
-*Hasil pemeriksaan struktur direktori:*
+Hasil pemeriksaan struktur direktori:
 - `index.php` : [Sesuai]
 - `fungsi.php` : [Tersedia]
 - `koneksi.php` : [Tersedia]
@@ -21,53 +17,85 @@ Tinggal copy paste aja ini, udah aku isiin sesuai yang udah kita cek tadi:
 - `db_pwd_nim.sql` : [Tersedia]
 - Direktori `img/` dan berkas `foto-profil.jpg` : [Tersedia]
 
-*Hasil pemeriksaan layanan:*
+Hasil pemeriksaan layanan:
 - Apache: [Berjalan]
 - MySQL: [Berjalan]
 
-*Alamat aplikasi P13:*
+Alamat aplikasi P13:
 `http://localhost/pwd/0344300002-PWD-TI1A-26270/pertemuan-13/`
 
-*Hasil pengujian aplikasi:*
+Hasil pengujian aplikasi:
 - Halaman utama: [Dapat diakses]
 - Tampilan profil dan navigasi: [Sesuai]
 - Formulir Kontak: [Dapat ditampilkan]
 - Penyajian data kontak: [Data berhasil ditampilkan]
 
-*Catatan hasil pemeriksaan:*
+Catatan hasil pemeriksaan:
 Aplikasi P13 dapat diakses melalui localhost dan data kontak berhasil ditampilkan. Fitur Edit pada ID 1 berhasil menampilkan data lama (prefill) pada form Edit Kontak, yaitu atas nama Defi Evraliyani. Tidak ditemukan kendala.
 
-*Status pemeriksaan:* [Berhasil]
+Status pemeriksaan: [Berhasil]
 
----
+## B.3 Pemeriksaan Basis Data dan Tabel Kontak
 
-Tinggal ganti aja kalau folder di laptop kamu beda namanya. Folder kamu namanya masih `0344300002-PWD-TI1A-26270` atau udah ganti jadi NIM kamu yang `2611500060`?
-
-Tinggal copy lagi ini buat di `README.md` kamu, di bawah B.2 tadi:
-
----
-
-*## B.3 Pemeriksaan Basis Data dan Tabel Kontak*
-
-*Nama basis data:*
+Nama basis data:
 `db_pwd_2611500060`
 
-*Nama tabel:*
+Nama tabel:
 `tbl_kontak_2611500060`
 
-*Hasil pemeriksaan:*
+Hasil pemeriksaan:
 - Basis data `db_pwd_2611500060` : [Tersedia]
 - Tabel `tbl_kontak_2611500060` : [Tersedia]
 - Atribut `id` : [Tersedia, Integer, PRIMARY KEY, AUTO_INCREMENT]
 - Atribut lain (`nama, email, semester, tanggal, pesan`) : [Sesuai P12]
 - Record kontak : [Tersedia, minimal 1 record]
 
-*Data uji yang digunakan:*
+Data uji yang digunakan:
 - ID: 1
 - Nama: Defi Evraliyani
 - Email: defi.evra@gmail.com
 
-*Catatan hasil pemeriksaan:*
+Catatan hasil pemeriksaan:
 Basis data dan tabel kontak sudah tersedia dan dapat digunakan. Atribut `id` sudah berfungsi sebagai primary key dengan AUTO_INCREMENT, dan digunakan sebagai identitas record pada parameter GET `?id=1` saat memilih tautan Edit.
 
-*Status pemeriksaan:* [Berhasil]
+Status pemeriksaan: [Berhasil]
+## E.4 Pengujian Penerimaan dan Validasi Primary Key melalui GET
+
+Hasil pengujian:
+
+| Parameter ID | Kondisi yang Diuji | Hasil Aktual |
+| :--- | :--- | :--- |
+| `10` | Bilangan bulat positif | Lolos validasi |
+| `abc` | Bukan bilangan bulat | Ditolak |
+| `0` | Di bawah batas minimal 1 | Ditolak |
+
+Contoh URL yang diuji:
+
+- ID valid: `index.php?id=10#contact`
+- ID tidak valid: `index.php?id=abc#contact`
+- ID tidak valid: `index.php?id=0#contact`
+
+Catatan hasil pengujian:
+
+ID valid `10` tidak menghasilkan pesan kesalahan validasi dan form terisi data lama dengan tombol `Simpan Perubahan`. Nilai `abc` serta `0` menghasilkan pesan `ID data tidak valid.` dan form tidak terisi data.
+
+Status pengujian: Berhasil
+
+Catatan kendala:
+Tidak ada.
+
+## F.7 Pengujian Pengambilan Satu Record Menggunakan MySQLi Prepared Statement
+
+# 1. Kueri SELECT
+
+Kueri yang digunakan untuk mengambil satu record berdasarkan primary key:
+
+```sql
+SELECT  FROM tbl_kontak_2611500060 WHERE id = ?
+### 5. Catatan Hasil Pengujian
+
+Status pengujian:Berhasil
+
+Catatan kendala:
+Tidak ada. Aplikasi berhasil mengambil record berdasarkan ID dan menampilkan pesan yang sesuai ketika record tidak ditemukan.
+
