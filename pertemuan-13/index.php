@@ -245,7 +245,7 @@ $dataProfil = ['Nama' => $namaMahasiswa, 'NIM' => $nim, 'Jurusan' => $namaProdi]
             <h2><?= $dataEdit ? "Edit Kontak - ID " . bersihkan($dataEdit['id']) : "Kontak"; ?></h2>
             <?php if ($pesanKesalahan !== ''): ?><p class="form-feedback-error" role="alert"><?= bersihkan($pesanKesalahan) ?></p><?php endif; ?>
             <p>Kunjungi <a target="_blank" rel="noopener noreferrer" href="https://github.com/<?= rawurlencode(PROFIL_GITHUB) ?>">profil GitHub saya</a>.</p>
-            <form id="contactForm" class="js-contact-form" data-validation="contact" action="index.php" method="post" novalidate>
+           <form id="contactForm" class="js-contact-form <?= $modeEdit ? 'form-edit' : 'form-tambah' ?>" <?= $modeEdit ? 'data-validation="contact"' : '' ?> action="index.php" method="post" novalidate <?= $modeEdit ? 'onsubmit="return false;"' : '' ?>>
                 <div class="form-group">
                     <label for="nama">Nama Lengkap</label>
                     <input class="input-form" type="text" id="nama" name="nama" placeholder="Masukkan nama lengkap" minlength="3" maxlength="50" value="<?= bersihkan($nilaiForm['nama'] ?? '') ?>" required>
@@ -264,16 +264,17 @@ $dataProfil = ['Nama' => $namaMahasiswa, 'NIM' => $nim, 'Jurusan' => $namaProdi]
                 </div>
                 <fieldset class="form-group">
                     <legend>Jenis Pesan</legend>
-                    <input type="radio" id="pertanyaan" name="jenis_pesan" value="pertanyaan" <?= ($nilaiForm['jenis_pesan'] ?? '') === 'pertanyaan' ? 'checked' : '' ) ?> required>
-                    <label for="pertanyaan">Pertanyaan</label>
-                    <input type="radio" id="saran" name="jenis_pesan" value="saran" <?= ($nilaiForm['jenis_pesan'] ?? '') === 'saran' ? 'checked' : '' ?>>
-                    <label for="saran">Saran</label>
+                  <input type="radio" name="jenis_pesan" value="pertanyaan" <?= ($nilaiForm['jenis_pesan'] ?? '') === 'pertanyaan' ? 'checked' : '' ?>> Pertanyaan
+                  </label>
+                  <label>
+                  <input type="radio" name="jenis_pesan" value="saran" <?= ($nilaiForm['jenis_pesan'] ?? '') === 'saran' ? 'checked' : '' ?>> Saran
+                  </label> 
                 </fieldset>
                 <fieldset class="form-group">
                     <legend>Topik yang Diminati</legend>
-                    <input type="checkbox" id="minat-html" name="minat[]" value="HTML" <?= in_array('HTML', $minatform, true) ? 'checked' : ''?>>
+                    <input type="checkbox" id="minat-html" name="minat[]" value="HTML" <?= in_array('HTML', $minatForm, true) ? 'checked' : ''?>>
                     <label for="minat-html">HTML</label>
-                    <input type="checkbox" id="minat-css" name="minat[]" value="CSS" <?= in_array('CSS', $minatform, true) ? 'checked' : '' ?>>
+                    <input type="checkbox" id="minat-css" name="minat[]" value="CSS" <?= in_array('CSS', $minatForm, true) ? 'checked' : '' ?>>
                     <label for="minat-css">CSS</label>
                 </fieldset>
                 <div class="form-group">
@@ -289,14 +290,17 @@ $dataProfil = ['Nama' => $namaMahasiswa, 'NIM' => $nim, 'Jurusan' => $namaProdi]
                     <textarea class="input-form" id="pesan" name="pesan" maxlength="300" placeholder="Tulis pesan Anda" required><?= bersihkan($nilaiForm['pesan'] ?? '') ?></textarea>
                 </div>
                 <p id="formFeedback" class="form-feedback" data-form-feedback aria-live="polite"></p>
-                <button type="submit"><?= $dataEdit ? "Simpan Perubahan" : "Kirim"; ?></button>
+                <?php if ($modeEdit): ?>
+                <p>Formulir edit sedang dalam tahap penyajian data. Penyimpanan perubahan akan diterapkan pada P14.</p>
+                <?php else: ?>
+                <button type="submit">Kirim</button>
                 <button type="reset">Batal</button>
+                <?php endif; ?>
             </form>
             <?php if ($pesanEdit !== ""): ?>
              <p class="form-feedback-error" role="alert"><?= bersihkan($pesanEdit) ?></p>
              <?php endif; ?>
-             <p>Catatan P13: Form ini hanya menampilkan data lama (prefill). Proses UPDATE belum dibuat.</p>
-             <article id="hasilKontak" aria-label="Hasil kontak dari basis data">
+            <article id="hasilKontak" aria-label="Hasil kontak dari basis data">
                 <h3>Data Kontak dari Basis Data</h3>
                 <?php if (empty($dataKontak)): ?>
                     <p>Belum ada data kontak yang tersimpan.</p>
